@@ -1,0 +1,2 @@
+export const categories = (q) =>
+  q("SELECT category_id,category_name FROM categories ORDER BY category_id");

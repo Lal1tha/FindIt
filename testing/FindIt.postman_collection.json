@@ -1,0 +1,815 @@
+{
+  "info": {
+    "name": "FindIt",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "if(pm.request.method!=='GET'){",
+          "pm.sendRequest(pm.environment.get('baseUrl')+'/auth/csrf-token',(err,res)=>{if(err)throw err;pm.request.headers.upsert({key:'X-CSRF-Token',value:res.json().data.token})})",
+          "}"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Unauthorized after logout (401)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    },
+    {
+      "name": "GET /auth/csrf-token",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/csrf-token"
+      }
+    },
+    {
+      "name": "GET /auth/me",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/auth/me"
+      }
+    },
+    {
+      "name": "POST /auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nila Sen\",\n  \"email\": \"nila@example.com\",\n  \"phone\": \"0000000000\",\n  \"role\": \"student\",\n  \"password\": \"{{password}}\",\n  \"confirmPassword\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Invalid registration (400)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/logout"
+      }
+    },
+    {
+      "name": "GET /users/profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users/profile"
+      }
+    },
+    {
+      "name": "PUT /users/profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/users/profile",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nila Sen\",\n  \"phone\": \"0000000000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "POST /users/avatar",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/users/avatar",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "avatar",
+              "type": "file",
+              "src": [],
+              "disabled": false
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT /users/password",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/users/password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"{{password}}\",\n  \"password\": \"{{newPassword}}\",\n  \"confirmPassword\": \"{{newPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /users/dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/users/dashboard"
+      }
+    },
+    {
+      "name": "GET /categories",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/categories"
+      }
+    },
+    {
+      "name": "GET /items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items"
+      }
+    },
+    {
+      "name": "Search and filter",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items?q=phone&item_type=found&category_id={{categoryId}}&sort=name&page=1"
+      }
+    },
+    {
+      "name": "GET /items/recent",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/recent"
+      }
+    },
+    {
+      "name": "GET /items/stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/stats"
+      }
+    },
+    {
+      "name": "GET /items/my-reports",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/my-reports"
+      }
+    },
+    {
+      "name": "GET /items/:id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "POST /items",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/items",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "item_name",
+              "type": "text",
+              "value": "Blue phone"
+            },
+            {
+              "key": "category_id",
+              "type": "text",
+              "value": "{{categoryId}}"
+            },
+            {
+              "key": "description",
+              "type": "text",
+              "value": "Near the front entrance."
+            },
+            {
+              "key": "location",
+              "type": "text",
+              "value": "Main library"
+            },
+            {
+              "key": "item_date",
+              "type": "text",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "item_type",
+              "type": "text",
+              "value": "lost"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [],
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Create found report",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/items",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "item_name",
+              "type": "text",
+              "value": "Blue phone"
+            },
+            {
+              "key": "category_id",
+              "type": "text",
+              "value": "{{categoryId}}"
+            },
+            {
+              "key": "description",
+              "type": "text",
+              "value": "Near the front entrance."
+            },
+            {
+              "key": "location",
+              "type": "text",
+              "value": "Main library"
+            },
+            {
+              "key": "item_date",
+              "type": "text",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "item_type",
+              "type": "text",
+              "value": "found"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [],
+              "disabled": true
+            },
+            {
+              "key": "acknowledge",
+              "type": "text",
+              "value": "true"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "PUT /items/:id",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/items/{{itemId}}",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "item_name",
+              "type": "text",
+              "value": "Blue phone"
+            },
+            {
+              "key": "category_id",
+              "type": "text",
+              "value": "{{categoryId}}"
+            },
+            {
+              "key": "description",
+              "type": "text",
+              "value": "Near the front entrance."
+            },
+            {
+              "key": "location",
+              "type": "text",
+              "value": "Main library"
+            },
+            {
+              "key": "item_date",
+              "type": "text",
+              "value": "2026-01-01"
+            },
+            {
+              "key": "item_type",
+              "type": "text",
+              "value": "lost"
+            },
+            {
+              "key": "image",
+              "type": "file",
+              "src": [],
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "PATCH /items/:id/close",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/items/{{itemId}}/close"
+      }
+    },
+    {
+      "name": "DELETE /items/:id",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "GET /matches",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/matches"
+      }
+    },
+    {
+      "name": "GET /matches/item/:id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/matches/item/{{itemId}}"
+      }
+    },
+    {
+      "name": "GET /notifications",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications"
+      }
+    },
+    {
+      "name": "GET /notifications/unread-count",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/notifications/unread-count"
+      }
+    },
+    {
+      "name": "PATCH /notifications/read-all",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/notifications/read-all"
+      }
+    },
+    {
+      "name": "PATCH /notifications/:id/read",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/notifications/{{notificationId}}/read"
+      }
+    },
+    {
+      "name": "GET /favourites",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/favourites"
+      }
+    },
+    {
+      "name": "POST /favourites/:itemId",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/favourites/{{itemId}}"
+      }
+    },
+    {
+      "name": "DELETE /favourites/:itemId",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/favourites/{{itemId}}"
+      }
+    },
+    {
+      "name": "GET /claims/my-claims",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/claims/my-claims"
+      }
+    },
+    {
+      "name": "GET /claims/:id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/claims/{{claimId}}"
+      }
+    },
+    {
+      "name": "POST /claims",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/claims",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "item_id",
+              "type": "text",
+              "value": "{{foundId}}"
+            },
+            {
+              "key": "proof_description",
+              "type": "text",
+              "value": "My initials are printed inside the case."
+            },
+            {
+              "key": "proof_image",
+              "type": "file",
+              "src": [],
+              "disabled": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /admin/stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/stats"
+      }
+    },
+    {
+      "name": "GET /admin/charts",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/charts"
+      }
+    },
+    {
+      "name": "GET /admin/users",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/users"
+      }
+    },
+    {
+      "name": "PATCH /admin/users/:id/status",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/users/{{userId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account_status\": \"inactive\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "GET /admin/items",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/items"
+      }
+    },
+    {
+      "name": "PATCH /admin/items/:id/close",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/items/{{itemId}}/close"
+      }
+    },
+    {
+      "name": "GET /admin/claims",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/claims"
+      }
+    },
+    {
+      "name": "GET /admin/claims/:id",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/claims/{{claimId}}"
+      }
+    },
+    {
+      "name": "GET /admin/claims/:id/evidence",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/claims/{{claimId}}/evidence"
+      }
+    },
+    {
+      "name": "GET /admin/activity-logs",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/activity-logs"
+      }
+    },
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Centre information",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/collection-centre"
+      }
+    },
+    {
+      "name": "Configure centre",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/collection-centre",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Campus Lost & Found Centre\",\n  \"building\": \"Administrative Block\",\n  \"floor_or_room\": \"Ground Floor\",\n  \"location_description\": \"Example desk\",\n  \"working_days\": \"Monday to Saturday\",\n  \"opening_time\": \"09:00\",\n  \"closing_time\": \"16:00\",\n  \"contact_email\": \"\",\n  \"contact_phone\": \"\",\n  \"deposit_instructions\": \"Bring the item and reference.\",\n  \"collection_instructions\": \"Bring your campus ID and show your approved claim to the coordinator.\",\n  \"is_active\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Create coordinator",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/admin/coordinators",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Demo Coordinator\",\n  \"email\": \"{{coordinatorEmail}}\",\n  \"phone\": \"0000000000\",\n  \"password\": \"{{coordinatorPassword}}\",\n  \"confirmPassword\": \"{{coordinatorPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Coordinator login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{coordinatorEmail}}\",\n  \"password\": \"{{coordinatorPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Change temporary password",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/users/password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"currentPassword\": \"{{coordinatorPassword}}\",\n  \"password\": \"{{newPassword}}\",\n  \"confirmPassword\": \"{{newPassword}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "List coordinators",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/users?role=coordinator"
+      }
+    },
+    {
+      "name": "Edit coordinator",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/coordinators/{{userId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Front Desk\",\n  \"phone\": \"0000000000\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Disable coordinator",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/admin/users/{{userId}}/status",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account_status\": \"inactive\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Admin statistics",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/centre-stats"
+      }
+    },
+    {
+      "name": "Coordinator dashboard",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/centre-stats"
+      }
+    },
+    {
+      "name": "Unauthorized custody (guest 401, student 403)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/custody"
+      }
+    },
+    {
+      "name": "Pending deposits",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/custody?queue=deposits&q={{reference}}"
+      }
+    },
+    {
+      "name": "Confirm Physical Receipt",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/coordinator/items/{{foundId}}/receive",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"physicalMatch\": true,\n  \"reporterPresent\": true,\n  \"item_condition\": \"Good\",\n  \"storage_location\": \"Shelf A-02\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Move item",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/coordinator/items/{{foundId}}/storage",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"storage_location\": \"Shelf A-03\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Custody details",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/custody/{{foundId}}"
+      }
+    },
+    {
+      "name": "Admin monitoring",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/admin/custody?queue=storage"
+      }
+    },
+    {
+      "name": "Coordinator review",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/claims"
+      }
+    },
+    {
+      "name": "Coordinator evidence",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/claims/{{claimId}}/evidence"
+      }
+    },
+    {
+      "name": "Approve Ownership Claim",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/coordinator/claims/{{claimId}}/approve",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Reject claim",
+      "request": {
+        "method": "PATCH",
+        "url": "{{baseUrl}}/coordinator/claims/{{claimId}}/reject",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"admin_remarks\": \"Details differ\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Claimant only",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/claims/{{claimId}}/collection"
+      }
+    },
+    {
+      "name": "Ready for collection",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/custody?queue=collections"
+      }
+    },
+    {
+      "name": "History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/coordinator/custody?queue=history"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+
+# Uploaded user files
+server/uploads/
+
+# Temporary test files
+.lab/
+*.log
+coverage/
+playwright-report/
+test-results/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+# Local cryptographic keys
+*.pem
+*.key
+
+# Local database backups
+*.sql.bak
+*.dump
