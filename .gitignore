@@ -35,3 +35,4 @@ desktop.ini
 # Local database backups
 *.sql.bak
 *.dump
+/findit_backup_before_cleanup.sql
